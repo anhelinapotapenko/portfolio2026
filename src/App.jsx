@@ -19,30 +19,89 @@ function App() {
     hidden: { opacity: 0, x: 50 },
     show: { opacity: 1, x: 0 },
   };
-  const bounceUp = {
-    hidden: {
-      opacity: 0,
-      y: 120,
-      scale: 0.96,
+
+  const floatHover = {
+    whileHover: {
+      y: [0, -4, 3, -2, 0],
+      rotate: [0, -0.4, 0.4, -0.2, 0],
+      scale: [1, 1.01, 0.995, 1],
     },
-    show: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        type: "spring",
-        stiffness: 120,
-        damping: 12,
-        mass: 0.8,
-      },
+    transition: {
+      duration: 1.8,
+      repeat: Infinity,
+      ease: "easeInOut",
     },
   };
+
+  const timelineItems = [
+    {
+      number: "01.",
+      title: "Responsive Web Design",
+      text: "Creating responsive layouts and modern user interfaces focused on accessibility, usability, and clean visual structure across desktop and mobile devices.",
+      className: "item-01 right",
+      variant: fadeRight,
+    },
+    {
+      number: "02.",
+      title: "Front-End Development",
+      text: "Building responsive websites and UI layouts using React, HTML, CSS, and modern front-end development practices focused on accessibility, usability, and responsive design.",
+      className: "item-02 left",
+      variant: fadeLeft,
+    },
+    {
+      number: "03.",
+      title: "React & Motion Design",
+      text: "Currently developing React portfolio projects and learning motion design with Framer Motion to create modern, interactive, and visually engaging web interfaces.",
+      className: "item-03 right",
+      variant: fadeRight,
+    },
+    {
+      number: "04.",
+      title: "WordPress & CMS Development",
+      text: "Worked on a real TAFE library website project using WordPress, focusing on accessibility, content structure, responsive layouts, and improving the overall student user experience.",
+      className: "item-04 left",
+      variant: fadeLeft,
+    },
+    {
+      number: "05.",
+      title: "Team Coordination & Collaboration",
+      text: "Contributed as a Team Coordinator by supporting project organisation, communication, collaboration, and workflow management within a student development team.",
+      className: "item-05 left",
+      variant: fadeLeft,
+    },
+    {
+      number: "06.",
+      title: "UX/UI & Accessibility",
+      text: "Applying UX/UI principles, accessibility standards, typography, and responsive design practices to create intuitive and user-friendly digital experiences.",
+      className: "item-06 right",
+      variant: fadeRight,
+    },
+    {
+      number: "07.",
+      title: "Continuous Learning",
+      text: "Continuously improving skills in React, responsive design, UI animation, WordPress, and front-end technologies through personal projects and hands-on development practice.",
+      className: "item-07 left",
+      variant: fadeLeft,
+    },
+    {
+      number: "08.",
+      title: "Problem Solving & Collaboration",
+      text: "Working collaboratively on digital projects while improving technical, organisational, and problem-solving skills through real project experience and continuous learning.",
+      className: "item-08 right",
+      variant: fadeRight,
+    },
+  ];
+
   return (
     <div className="page">
       <header className="topbar">
         <div className="brand">Grad 2026</div>
 
-        <button className="hamburger" onClick={() => setMenuOpen(!menuOpen)}>
+        <button
+          className="hamburger"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Open navigation menu"
+        >
           ☰
         </button>
 
@@ -74,7 +133,6 @@ function App() {
       </div>
 
       <main className="main-content">
-        {/* HERO SECTION */}
         <section className="hero" id="home">
           <motion.div
             className="hero-top"
@@ -82,53 +140,21 @@ function App() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
           >
-            <motion.div
-              className="hero-phone"
-              whileHover={{
-                y: [0, -6, 4, -3, 0],
-                rotate: [0, -2, 2, -1, 0],
-              }}
-              transition={{
-                duration: 1.8,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            >
+            <motion.div className="hero-phone" {...floatHover}>
               Angelina Potapenko
             </motion.div>
 
-            <motion.div
-              className="hero-info"
-              whileHover={{
-                y: [0, -5, 3, -2, 0],
-                rotate: [0, 1.5, -1.5, 1, 0],
-              }}
-              transition={{
-                duration: 1.7,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            >
+            <motion.div className="hero-info" {...floatHover}>
               <span>TAFE student</span>
-              <span>Web Developer</span>
             </motion.div>
 
-            <motion.div
-              className="hero-info"
-              whileHover={{
-                y: [0, -4, 3, -2, 0],
-                rotate: [0, -1.5, 1.5, -1, 0],
-              }}
-              transition={{
-                duration: 1.6,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            >
+            <motion.div className="hero-info" {...floatHover}>
               <span>WA, Perth</span>
             </motion.div>
 
-            <div className="hero-plus"></div>
+            <motion.div className="hero-info" {...floatHover}>
+              <span>Junior Developer</span>
+            </motion.div>
           </motion.div>
 
           <motion.div
@@ -137,55 +163,23 @@ function App() {
             animate={{ opacity: 1, filter: "blur(0px)" }}
             transition={{ duration: 1.2, delay: 0.2 }}
           >
-            <motion.div
-              className="hero-year"
-              whileHover={{
-                scale: [1, 1.08, 0.96, 1.04, 1],
-              }}
-              transition={{
-                duration: 1.2,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            >
+            <motion.div className="hero-year" whileHover={{ scale: 1.08 }}>
               (2026)
             </motion.div>
 
-            <motion.p
-              className="hero-text"
-              whileHover={{
-                scale: [1, 1.03, 0.98, 1.02, 1],
-              }}
-              transition={{
-                duration: 1.6,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            >
-              Junior Front-End Developer • WordPress Developer • UX/UI Designer
+            <motion.p className="hero-text" whileHover={{ scale: 1.03 }}>
+              Junior Front-End Developer • UX/UI Designer
             </motion.p>
           </motion.div>
 
           <div className="hero-bottom">
-            <motion.h1
-              className="hero-title"
-              whileHover={{
-                y: [0, -10, 6, -4, 0],
-                rotate: [0, -1, 1, -0.5, 0],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            >
+            <motion.h1 className="hero-title" {...floatHover}>
               <span>ANGELINA&apos;S</span>
               <span className="portfolio">PORTFOLIO</span>
             </motion.h1>
           </div>
         </section>
 
-        {/* PROJECTS SECTION */}
         <section className="projects-section" id="projects">
           <div className="projects-container">
             <motion.h2
@@ -232,26 +226,32 @@ function App() {
                     animations. The project showcases my front-end development
                     skills through interactive layouts, reusable React
                     components, responsive design, and engaging motion effects.
-                    It has been designed to provide an accessible and
-                    user-friendly experience across desktop, tablet, and mobile
-                    devices. The project also demonstrates best practices for
-                    clean code structure, performance optimization and
-                    deployment using modern hosting services with support for
-                    custom domains.
                   </p>
-                  {/* Project Screenshot */}
+
                   <div className="project-image small-image">
-                    <img src="/images/project13.png" alt="Portfolio Website" />
+                    <img
+                      src="/images/project13.png"
+                      alt="Personal portfolio website screenshot"
+                      loading="lazy"
+                    />
                   </div>
+
                   <div className="project-image long-image">
                     <img
                       src="/images/project04.png"
-                      alt="TAFE Library Website"
+                      alt="Portfolio website layout screenshot"
+                      loading="lazy"
                     />
                   </div>
+
                   <div className="project-buttons">
-                    <a href="#" target="_blank" rel="noopener noreferrer">
-                      Live Demo
+                    <a
+                      href="https://github.com/anhelinapotapenko/portfolio2026"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="View portfolio code on GitHub"
+                    >
+                      GitHub
                     </a>
                   </div>
                 </div>
@@ -286,23 +286,24 @@ function App() {
                     <h3>TAFE Library Website</h3>
                     <p>
                       WordPress project focused on improving navigation,
-                      accessibility, and content structure. The website was
-                      designed to support students with clear information
-                      architecture and a user-friendly experience.
+                      accessibility, and content structure for a better student
+                      experience.
                     </p>
-                    {/* Project Screenshot */}
+
                     <div className="project-image small-image">
                       <img
                         src="/images/project12.png"
-                        alt="TAFE Library Website"
+                        alt="TAFE Library website screenshot"
+                        loading="lazy"
                       />
                     </div>
-                    <br />
+
                     <div className="project-buttons">
                       <a
                         href="https://mytafespace.screencraft.net.au/"
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label="View TAFE Library website live demo"
                       >
                         Live Demo
                       </a>
@@ -337,25 +338,24 @@ function App() {
                   <div className="card-content">
                     <h3>Project Management Dashboard</h3>
                     <p>
-                      Built a responsive Project Management Dashboard using
-                      Next.js 15 and React. Integrated a Laravel REST API with
-                      full CRUD functionality for projects, tasks, milestones,
-                      comments, and checklist items. Focused on reusable
-                      components, dynamic routing, responsive design, and
-                      user-friendly forms.
+                      Built a responsive dashboard using Next.js 15 and React,
+                      with Laravel REST API integration and CRUD functionality.
                     </p>
-                    {/* Project Screenshot */}
+
                     <div className="project-image small-image">
                       <img
                         src="/images/project11.png"
-                        alt="TAFE Library Website"
+                        alt="Project Management Dashboard screenshot"
+                        loading="lazy"
                       />
                     </div>
+
                     <div className="project-buttons">
                       <a
                         href="https://at3-web-app.vercel.app"
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label="View Project Management Dashboard live demo"
                       >
                         Live Demo
                       </a>
@@ -371,9 +371,7 @@ function App() {
                     </div>
                     <div>
                       <span>FOCUS</span>
-                      <strong>
-                        REST API Integration + CRUD + Dynamic Routing
-                      </strong>
+                      <strong>REST API Integration + CRUD</strong>
                     </div>
                     <div>
                       <span>FEATURES</span>
@@ -386,13 +384,12 @@ function App() {
           </div>
         </section>
 
-        {/* ABOUT ME */}
         <section className="about-section" id="about">
           <div className="about-wrapper">
             <div className="about-visual">
               <motion.img
                 src="/images/image02.png"
-                alt="Portrait"
+                alt="Angelina Potapenko portrait"
                 className="about-img main-img"
                 initial={{ opacity: 0, x: -60 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -403,11 +400,12 @@ function App() {
                   y: { duration: 4, repeat: Infinity, ease: "easeInOut" },
                 }}
                 viewport={{ once: true }}
+                loading="lazy"
               />
 
               <motion.img
                 src="/images/folder2.png"
-                alt="Work setup"
+                alt="Creative portfolio folder illustration"
                 className="about-img top-img"
                 initial={{ opacity: 0, x: 60 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -418,6 +416,7 @@ function App() {
                   y: { duration: 5, repeat: Infinity, ease: "easeInOut" },
                 }}
                 viewport={{ once: true }}
+                loading="lazy"
               />
 
               <motion.h2
@@ -431,24 +430,10 @@ function App() {
               </motion.h2>
             </div>
 
-            <motion.p
-              className="about-text"
-              whileHover={{
-                y: [0, -4, 3, -2, 0],
-                rotate: [0, -0.4, 0.4, -0.2, 0],
-                scale: [1, 1.01, 0.995, 1],
-              }}
-              transition={{
-                duration: 1.8,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            >
-              I&apos;m a junior web developer based in Perth, currently studying
-              at TAFE and building projects that combine front-end development,
-              WordPress, back-end basics, and UX/UI design. I work with HTML,
-              CSS, JavaScript, PHP, Python, MySQL, Bootstrap, Tailwind CSS,
-              Figma, and Adobe design tools.
+            <motion.p className="about-text" {...floatHover}>
+              I&apos;m a junior web developer based in Perth, building
+              responsive and user-focused websites with React, WordPress, UX/UI
+              design, and modern front-end technologies.
             </motion.p>
 
             <motion.div
@@ -458,15 +443,10 @@ function App() {
               whileInView="show"
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.8, delay: 0.1 }}
-              whileHover={{
-                y: [0, -4, 2, -2, 0],
-                scale: [1, 1.02, 1],
-              }}
+              whileHover={{ y: -4, scale: 1.02 }}
             >
               <motion.h3
-                animate={{
-                  y: [0, -6, 0],
-                }}
+                animate={{ y: [0, -6, 0] }}
                 transition={{
                   duration: 4,
                   repeat: Infinity,
@@ -479,7 +459,6 @@ function App() {
           </div>
         </section>
 
-        {/* TIMELINE SECTION */}
         <section className="timeline-section">
           <div className="timeline-container">
             <motion.svg
@@ -493,24 +472,7 @@ function App() {
               viewport={{ once: true }}
             >
               <path
-                d="M210 0
-                C210 40, 210 85, 214 130
-                C218 175, 210 210, 238 225
-                C272 243, 312 238, 325 272
-                C338 308, 326 358, 298 372
-                C266 388, 215 380, 170 396
-                C132 410, 112 438, 108 485
-                C104 535, 128 573, 170 602
-                C214 633, 280 635, 322 626
-                C356 618, 385 629, 398 663
-                C413 703, 415 748, 390 768
-                C366 787, 320 792, 292 809
-                C270 822, 265 849, 291 854
-                C320 860, 351 844, 372 855
-                C392 866, 398 897, 403 938
-                C408 983, 414 1031, 418 1080
-                C422 1130, 440 1160, 418 1178
-                C396 1195, 372 1189, 358 1178"
+                d="M210 0 C210 40, 210 85, 214 130 C218 175, 210 210, 238 225 C272 243, 312 238, 325 272 C338 308, 326 358, 298 372 C266 388, 215 380, 170 396 C132 410, 112 438, 108 485 C104 535, 128 573, 170 602 C214 633, 280 635, 322 626 C356 618, 385 629, 398 663 C413 703, 415 748, 390 768 C366 787, 320 792, 292 809 C270 822, 265 849, 291 854 C320 860, 351 844, 372 855 C392 866, 398 897, 403 938 C408 983, 414 1031, 418 1080 C422 1130, 440 1160, 418 1178 C396 1195, 372 1189, 358 1178"
                 fill="none"
                 stroke="rgba(255,255,255,0.9)"
                 strokeWidth="1.4"
@@ -519,272 +481,27 @@ function App() {
               />
             </motion.svg>
 
-            {/* 01 */}
-            <motion.div
-              className="timeline-item item-01 right"
-              variants={fadeRight}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-            >
-              <span>01.</span>
+            {timelineItems.map((item) => (
+              <motion.div
+                key={item.number}
+                className={`timeline-item ${item.className}`}
+                variants={item.variant}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true }}
+                transition={{ duration: 0.7 }}
+              >
+                <span>{item.number}</span>
 
-              <div>
-                <h4>Responsive Web Design</h4>
-
-                <motion.p
-                  whileHover={{
-                    y: [0, -4, 3, -2, 0],
-                    rotate: [0, -0.4, 0.4, -0.2, 0],
-                    scale: [1, 1.01, 0.995, 1],
-                  }}
-                  transition={{
-                    duration: 1.8,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                >
-                  Creating responsive layouts and modern user interfaces focused
-                  on accessibility, usability, and clean visual structure across
-                  desktop and mobile devices.
-                </motion.p>
-              </div>
-            </motion.div>
-
-            {/* 02 */}
-            <motion.div
-              className="timeline-item item-02 left"
-              variants={fadeLeft}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-            >
-              <span>02.</span>
-
-              <div>
-                <h4>Front-End Development</h4>
-
-                <motion.p
-                  whileHover={{
-                    y: [0, -4, 3, -2, 0],
-                    rotate: [0, -0.4, 0.4, -0.2, 0],
-                    scale: [1, 1.01, 0.995, 1],
-                  }}
-                  transition={{
-                    duration: 1.8,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                >
-                  Building responsive websites and UI layouts using React, HTML,
-                  CSS, and modern front-end development practices focused on
-                  accessibility, usability, and responsive design.
-                </motion.p>
-              </div>
-            </motion.div>
-
-            {/* 03 */}
-            <motion.div
-              className="timeline-item item-03 right"
-              variants={fadeRight}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-            >
-              <span>03.</span>
-
-              <div>
-                <h4>React & Motion Design</h4>
-
-                <motion.p
-                  whileHover={{
-                    y: [0, -4, 3, -2, 0],
-                    rotate: [0, -0.4, 0.4, -0.2, 0],
-                    scale: [1, 1.01, 0.995, 1],
-                  }}
-                  transition={{
-                    duration: 1.8,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                >
-                  Currently developing React portfolio projects and learning
-                  motion design with Framer Motion to create modern,
-                  interactive, and visually engaging web interfaces.
-                </motion.p>
-              </div>
-            </motion.div>
-
-            {/* 04 */}
-            <motion.div
-              className="timeline-item item-04 left"
-              variants={fadeLeft}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-            >
-              <span>04.</span>
-
-              <div>
-                <h4>WordPress & CMS Development</h4>
-
-                <motion.p
-                  whileHover={{
-                    y: [0, -4, 3, -2, 0],
-                    rotate: [0, -0.4, 0.4, -0.2, 0],
-                    scale: [1, 1.01, 0.995, 1],
-                  }}
-                  transition={{
-                    duration: 1.8,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                >
-                  Worked on a real TAFE library website project using WordPress,
-                  focusing on accessibility, content structure, responsive
-                  layouts, and improving the overall student user experience.
-                </motion.p>
-              </div>
-            </motion.div>
-
-            {/* 05 */}
-            <motion.div
-              className="timeline-item item-05 left"
-              variants={fadeLeft}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-            >
-              <span>05.</span>
-
-              <div>
-                <h4>Team Coordination & Collaboration</h4>
-
-                <motion.p
-                  whileHover={{
-                    y: [0, -4, 3, -2, 0],
-                    rotate: [0, -0.4, 0.4, -0.2, 0],
-                    scale: [1, 1.01, 0.995, 1],
-                  }}
-                  transition={{
-                    duration: 1.8,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                >
-                  Contributed as a Team Coordinator by supporting project
-                  organisation, communication, collaboration, and workflow
-                  management within a student development team.
-                </motion.p>
-              </div>
-            </motion.div>
-
-            {/* 06 */}
-            <motion.div
-              className="timeline-item item-06 right"
-              variants={fadeRight}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-            >
-              <span>06.</span>
-
-              <div>
-                <h4>UX/UI & Accessibility</h4>
-
-                <motion.p
-                  whileHover={{
-                    y: [0, -4, 3, -2, 0],
-                    rotate: [0, -0.4, 0.4, -0.2, 0],
-                    scale: [1, 1.01, 0.995, 1],
-                  }}
-                  transition={{
-                    duration: 1.8,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                >
-                  Applying UX/UI principles, accessibility standards,
-                  typography, and responsive design practices to create
-                  intuitive and user-friendly digital experiences.
-                </motion.p>
-              </div>
-            </motion.div>
-
-            {/* 07 */}
-            <motion.div
-              className="timeline-item item-07 left"
-              variants={fadeLeft}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-            >
-              <span>07.</span>
-
-              <div>
-                <h4>Continuous Learning</h4>
-
-                <motion.p
-                  whileHover={{
-                    y: [0, -4, 3, -2, 0],
-                    rotate: [0, -0.4, 0.4, -0.2, 0],
-                    scale: [1, 1.01, 0.995, 1],
-                  }}
-                  transition={{
-                    duration: 1.8,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                >
-                  Continuously improving skills in React, responsive design, UI
-                  animation, WordPress, and front-end technologies through
-                  personal projects and hands-on development practice.
-                </motion.p>
-              </div>
-            </motion.div>
-            <br />
-            {/* 08 */}
-            <motion.div
-              className="timeline-item item-08 right"
-              variants={fadeRight}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-            >
-              <span>08.</span>
-              <div>
-                <h4>Problem Solving & Collaboration</h4>
-
-                <motion.p
-                  whileHover={{
-                    y: [0, -4, 3, -2, 0],
-                    rotate: [0, -0.4, 0.4, -0.2, 0],
-                    scale: [1, 1.01, 0.995, 1],
-                  }}
-                  transition={{
-                    duration: 1.8,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                >
-                  Working collaboratively on digital projects while improving
-                  technical, organisational, and problem-solving skills through
-                  real project experience and continuous learning.
-                </motion.p>
-              </div>
-            </motion.div>
+                <div>
+                  <h4>{item.title}</h4>
+                  <motion.p {...floatHover}>{item.text}</motion.p>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </section>
 
-        {/* CONTACT SECTION */}
         <section className="contact-section" id="contact">
           <motion.h3
             className="contact-bottom-title"
@@ -863,7 +580,6 @@ function App() {
         </section>
       </main>
 
-      {/* FOOTER */}
       <footer className="footer footer-reveal">
         <div className="footer-content">
           <p className="footer-name">
@@ -889,7 +605,9 @@ function App() {
             people, and pay my respects to Elders past and present.
           </p>
 
-          <p className="footer-copy">© 2026 Angelina Potapenko</p>
+          <p className="footer-copy">
+            © 2026 Angelina Potapenko • Built with React, Vite and Framer Motion
+          </p>
         </div>
       </footer>
     </div>
